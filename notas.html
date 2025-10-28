@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notas e Médias</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #333;
+            color: #f0f0f0;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            text-align: center;
+        }
+
+        body.light-mode {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            color: #f0f0f0;
+        }
+
+        h1.light-mode {
+            color: #333;
+        }
+
+        .input-group {
+            margin: 10px 0;
+        }
+
+        input[type="text"], input[type="number"] {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #444;
+            color: #f0f0f0;
+        }
+
+        input[type="text"].light-mode, input[type="number"].light-mode {
+            background-color: white;
+            color: #333;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            background-color: #555;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #777;
+            transform: scale(1.05);
+        }
+
+        button.light-mode {
+            background-color: #007bff;
+        }
+
+        button.light-mode:hover {
+            background-color: #0056b3;
+        }
+
+        #toggleDarkMode {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+
+        #voltarPagina {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <button id="toggleDarkMode" onclick="toggleDarkMode()">Modo Claro</button>
+    <div class="container">
+        <h1>Notas e Médias</h1>
+        <div class="input-group">
+            <input type="text" id="nome1" placeholder="Nome do Aluno 1">
+            <input type="number" id="nota1_1" placeholder="Nota 1">
+            <input type="number" id="nota1_2" placeholder="Nota 2">
+            <input type="number" id="nota1_3" placeholder="Nota 3">
+        </div>
+        <div class="input-group">
+            <input type="text" id="nome2" placeholder="Nome do Aluno 2">
+            <input type="number" id="nota2_1" placeholder="Nota 1">
+            <input type="number" id="nota2_2" placeholder="Nota 2">
+            <input type="number" id="nota2_3" placeholder="Nota 3">
+        </div>
+        <div class="input-group">
+            <input type="text" id="nome3" placeholder="Nome do Aluno 3">
+            <input type="number" id="nota3_1" placeholder="Nota 1">
+            <input type="number" id="nota3_2" placeholder="Nota 2">
+            <input type="number" id="nota3_3" placeholder="Nota 3">
+        </div>
+        <div class="input-group">
+            <input type="text" id="nome2" placeholder="Nome do Aluno 4">
+            <input type="number" id="nota2_1" placeholder="Nota 1">
+            <input type="number" id="nota2_2" placeholder="Nota 2">
+            <input type="number" id="nota2_3" placeholder="Nota 3">
+        </div>
+        <div class="input-group">
+            <input type="text" id="nome2" placeholder="Nome do Aluno 5
+            ">
+            <input type="number" id="nota2_1" placeholder="Nota 1">
+            <input type="number" id="nota2_2" placeholder="Nota 2">
+            <input type="number" id="nota2_3" placeholder="Nota 3">
+        </div>
+        <button onclick="calcularMedias()">Calcular Médias</button>
+        <div id="resultado"></div>
+    </div>
+
+    <button id="voltarPagina" onclick="voltarPagina()">Voltar</button>
+
+    <script>
+        function calcularMedias() {
+            let nomes = [
+                document.getElementById('nome1').value,
+                document.getElementById('nome2').value,
+                document.getElementById('nome3').value
+            ];
+            let notas = [
+                [
+                    parseFloat(document.getElementById('nota1_1').value),
+                    parseFloat(document.getElementById('nota1_2').value),
+                    parseFloat(document.getElementById('nota1_3').value)
+                ],
+                [
+                    parseFloat(document.getElementById('nota2_1').value),
+                    parseFloat(document.getElementById('nota2_2').value),
+                    parseFloat(document.getElementById('nota2_3').value)
+                ],
+                [
+                    parseFloat(document.getElementById('nota3_1').value),
+                    parseFloat(document.getElementById('nota3_2').value),
+                    parseFloat(document.getElementById('nota3_3').value)
+                ]
+            ];
+
+            let resultado = "";
+            for (let i = 0; i < nomes.length; i++) {
+                let soma = notas[i].reduce((acc, nota) => acc + nota, 0);
+                let media = soma / notas[i].length;
+                resultado += `<p>${nomes[i]}: Média = ${media.toFixed(2)}. `;
+                if (media >= 7) {
+                    resultado += "Aprovado.</p>";
+                } else {
+                    resultado += "Reprovado.</p>";
+                }
+            }
+            document.getElementById('resultado').innerHTML = resultado;
+        }
+
+        function toggleDarkMode() {
+            const body = document.body;
+            body.classList.toggle('light-mode');
+            document.querySelectorAll('input[type="text"], input[type="number"], button, h1, #toggleDarkMode').forEach(element => {
+                element.classList.toggle('light-mode');
+            });
+            if (body.classList.contains('light-mode')) {
+                document.getElementById('toggleDarkMode').textContent = 'Modo Escuro';
+            } else {
+                document.getElementById('toggleDarkMode').textContent = 'Modo Claro';
+            }
+        }
+
+        function voltarPagina() {
+            window.history.back();
+        }
+    </script>
+</body>
+</html>

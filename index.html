@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>infotech — Treinamento</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- ...existing code... -->
+      <header>
+        <h1>Infotech — Treinamento de Modelo</h1>
+        <p class="subtitle">Colete exemplos, treine e teste o modelo localmente</p>
+      </header>
+
+      <main class="container">
+        <section class="left">
+          <div class="preview">
+            <img id="img-tch" class="hidden" src="./assets/silhueta4.png" alt="produtos info" />
+            <img id="predict-img" class="hidden" src="" alt="Preview" />
+            <video id="webcam" autoplay playsinline class="hidden"></video>
+            <canvas id="capture-canvas" class="hidden" width="224" height="224"></canvas>
+          </div>
+
+          <div class="controls">
+            <label for="file-input" class="button">Upload imagem</label>
+            <input id="file-input" type="file" accept="image/*" class="hidden" />
+
+            <button id="start-camera" class="button">Abrir câmera</button>
+            <button id="capture-sample" class="button" disabled>Capturar exemplo</button>
+
+            <div class="labels">
+              <input id="label-name" placeholder="Nome do rótulo (ex: Pikachu)" />
+              <button id="add-label" class="button">Adicionar rótulo</button>
+            </div>
+
+            <div id="label-buttons" class="label-buttons">
+              <!-- Botões de rótulo gerados dinamicamente -->
+            </div>
+
+            <div class="dataset-actions">
+              <button id="clear-dataset" class="button">Limpar dados</button>
+              <button id="export-dataset" class="button">Exportar dataset</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="right">
+          <div class="training">
+            <h2>Treinamento</h2>
+            <div class="training-controls">
+              <label>Épocas: <input id="epochs" type="number" value="10" min="1" max="500" /></label>
+              <label>Batch: <input id="batch-size" type="number" value="16" min="1" max="128" /></label>
+              <button id="train-btn" class="button" disabled>Treinar</button>
+              <button id="stop-train-btn" class="button" disabled>Parar</button>
+            </div>
+
+            <div class="progress">
+              <progress id="train-progress" value="0" max="1"></progress>
+              <div id="train-stats">Pronto</div>
+            </div>
+          </div>
+
+          <div class="predict">
+            <h2>Previsão</h2>
+            <button id="predict-btn" class="button" disabled>Prever</button>
+            <p id="result" class="hidden">Resultado</p>
+          </div>
+
+          <div class="logs">
+            <h3>Logs</h3>
+            <pre id="log-output" class="log-output" aria-live="polite"></pre>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <small>Dicas: capture várias variações (ângulo, iluminação) por rótulo para melhorar o treino.</small>
+      </footer>
+
+      <!-- ...existing code... -->
+    </div>
+
+    <!-- scripts: carregar setups antes do script principal -->
+    <script src="./scripts/setup1.js"></script>
+    <script src="./scripts/setup2.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
